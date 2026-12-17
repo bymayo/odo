@@ -9,6 +9,7 @@ Format: `## <version>` followed by bullets. `**Bold**` and `` `code` `` work.
 ## 1.0.4
 
 - On the All tab, each day in This week shows the icon of that day's longest activity
+- The pace, projected and last-year figures under each goal now show their unit, such as 166,368ft
 
 ## 1.0.3
 

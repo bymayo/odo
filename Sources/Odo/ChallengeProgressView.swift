@@ -374,8 +374,9 @@ struct ChallengeProgressView: View {
 
     private func stat(_ value: String, _ label: String, color: Color = Theme.ink, marker: Marker? = nil) -> some View {
         VStack(alignment: .leading, spacing: 2) {
-            Text(value)
-                .font(.odo(size: 13, weight: .semibold).monospacedDigit())
+            // Unit beside the figure (time already carries its own h/m)
+            (Text(value).font(.odo(size: 13, weight: .semibold).monospacedDigit())
+             + Text(useTimeFormat ? "" : unit).font(.odo(size: 10, weight: .medium)))
                 .foregroundColor(color)
                 .lineLimit(1)
                 .minimumScaleFactor(0.8)
