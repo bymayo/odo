@@ -152,7 +152,7 @@ struct WeekProgressView: View {
             if let icon {
                 Image(systemName: icon)
                     .font(.odo(size: 10, weight: .semibold))
-                    .foregroundColor(Theme.brandBlack)
+                    .foregroundColor(Theme.onAccent)
             }
         }
         .frame(width: size, height: size)

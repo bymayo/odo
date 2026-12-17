@@ -116,7 +116,7 @@ private struct SetupStep<Content: View>: View {
                 if done {
                     Image(systemName: "checkmark")
                         .font(.odo(size: 10, weight: .bold))
-                        .foregroundColor(Theme.brandBlack)
+                        .foregroundColor(Theme.onAccent)
                 } else {
                     Text("\(number)")
                         .font(.odo(size: 11, weight: .semibold))

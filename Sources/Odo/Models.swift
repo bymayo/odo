@@ -17,19 +17,27 @@ enum Theme {
     static let brandLime = Color(nsColor: NSColor(srgbRed: 0xDC / 255.0, green: 1, blue: 0x50 / 255.0, alpha: 1))
     static let brandBlack = Color(nsColor: NSColor(srgbRed: 0x0B / 255.0, green: 0x0B / 255.0, blue: 0x0B / 255.0, alpha: 1))
 
+    /// The Monochrome colour scheme: the accent colours below swap lime for
+    /// ink. Set from AppSettings; views rebuild on change (`.id` on the roots).
+    static var monochrome = false
+
     // The one accent, reserved for data (current year, progress, markers).
     // Brand lime for fills in both appearances; on light grey a thin lime line
     // or lime text won't read, so light mode draws those in black.
     /// Fills: bars, progress, day dots and switches
-    static let accent = dynamic(light: 0xC3E62E, dark: 0xDCFF50)
+    static let accent = accented(light: 0xC3E62E, dark: 0xDCFF50, monoLight: 0x0B0B0B, monoDark: 0xF4F4F4)
+    /// Icons and text drawn on an accent fill
+    static let onAccent = accented(light: 0x0B0B0B, dark: 0x0B0B0B, monoLight: 0xF4F4F4, monoDark: 0x0B0B0B)
     /// Chart lines and their dots: a deeper lime, so a 2pt line holds up on light grey
-    static let accentInk = dynamic(light: 0x7FAA00, dark: 0xDCFF50)
+    static let accentInk = accented(light: 0x7FAA00, dark: 0xDCFF50, monoLight: 0x0B0B0B, monoDark: 0xF4F4F4)
     /// The "you are here" tick at the end of a lime fill
-    static let progressTick = dynamic(light: 0x0B0B0B, dark: 0xDCFF50)
+    static let progressTick = accented(light: 0x0B0B0B, dark: 0xDCFF50, monoLight: 0x0B0B0B, monoDark: 0xF4F4F4)
     /// Soft fill under a line chart, solid so it reads the same on any card
-    static let accentWash = dynamic(light: 0xDDEDA6, dark: 0x3C4220)
+    static let accentWash = accented(light: 0xDDEDA6, dark: 0x3C4220, monoLight: 0xD2D2D2, monoDark: 0x343434)
     /// Ahead of pace, up on last year: lime, deepened in light mode to read as text
-    static let positive = dynamic(light: 0x4D7A00, dark: 0xDCFF50)
+    static let positive = accented(light: 0x4D7A00, dark: 0xDCFF50, monoLight: 0x0B0B0B, monoDark: 0xF4F4F4)
+    /// The lap in the mark on its black tile
+    static let markLap = accented(light: 0xDCFF50, dark: 0xDCFF50, monoLight: 0xF4F4F4, monoDark: 0xF4F4F4)
     /// Behind pace or down on last year: plain ink, so the minus sign does the
     /// work and red stays for things that are actually wrong
     static let behind = ink
@@ -44,8 +52,14 @@ enum Theme {
     static let textTertiary = ink.opacity(0.35)
 
     private static func dynamic(light: UInt32, dark: UInt32) -> Color {
+        accented(light: light, dark: dark, monoLight: light, monoDark: dark)
+    }
+
+    /// A colour that follows both the appearance and the colour scheme
+    private static func accented(light: UInt32, dark: UInt32, monoLight: UInt32, monoDark: UInt32) -> Color {
         Color(nsColor: NSColor(name: nil) { appearance in
-            let hex = appearance.bestMatch(from: [.darkAqua, .aqua]) == .darkAqua ? dark : light
+            let isDark = appearance.bestMatch(from: [.darkAqua, .aqua]) == .darkAqua
+            let hex = monochrome ? (isDark ? monoDark : monoLight) : (isDark ? dark : light)
             return NSColor(
                 srgbRed: CGFloat((hex >> 16) & 0xFF) / 255,
                 green: CGFloat((hex >> 8) & 0xFF) / 255,

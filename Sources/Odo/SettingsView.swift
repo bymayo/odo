@@ -63,6 +63,7 @@ struct SettingsView: View {
             }
             .id(page.id) // start each page at the top
         }
+        .id(settings.monochrome) // redraw in the new colour scheme
         // Fill the window, title bar included, so no window background shows through
         .frame(minWidth: SettingsWindowController.size.width, maxWidth: .infinity,
                minHeight: SettingsWindowController.size.height, maxHeight: .infinity)
@@ -134,6 +135,18 @@ private struct GeneralSettings: View {
                 Picker("", selection: $settings.useMetricUnits) {
                     Text("Miles · feet").tag(false)
                     Text("Km · metres").tag(true)
+                }
+                .pickerStyle(.segmented)
+                .labelsHidden()
+                .fixedSize()
+            }
+        }
+
+        SettingsSection("Appearance") {
+            SettingsRow("Colour scheme", detail: "Lime highlights, or black and white only") {
+                Picker("", selection: $settings.monochrome) {
+                    Text("Colour").tag(false)
+                    Text("Monochrome").tag(true)
                 }
                 .pickerStyle(.segmented)
                 .labelsHidden()

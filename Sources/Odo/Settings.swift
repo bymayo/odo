@@ -125,6 +125,14 @@ class AppSettings: ObservableObject {
 
     var anyNotifications: Bool { notifyWeekly || notifyMonthly || notifyYearly || notifyPace || notifyKudos }
 
+    /// Colour scheme: lime accents, or ink only
+    @Published var monochrome: Bool {
+        didSet {
+            defaults.set(monochrome, forKey: "monochrome")
+            Theme.monochrome = monochrome
+        }
+    }
+
     // Unit system
     @Published var useMetricUnits: Bool {
         didSet {
@@ -173,6 +181,8 @@ class AppSettings: ObservableObject {
         smartBeatPercent = defaults.object(forKey: "smart_beat_percent") as? Int ?? 5
         smartStretchPercent = defaults.object(forKey: "smart_stretch_percent") as? Int ?? 12
         useMetricUnits = defaults.bool(forKey: "use_metric_units")
+        monochrome = defaults.bool(forKey: "monochrome")
+        Theme.monochrome = defaults.bool(forKey: "monochrome")
         notifyWeekly = defaults.object(forKey: "notify_weekly") as? Bool ?? true
         notifyMonthly = defaults.object(forKey: "notify_monthly") as? Bool ?? true
         notifyYearly = defaults.object(forKey: "notify_yearly") as? Bool ?? true

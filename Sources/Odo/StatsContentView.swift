@@ -338,7 +338,7 @@ struct SubscriptionNeededCard: View {
                             .font(.odo(size: 9, weight: .semibold))
                     }
                     .font(.odo(size: 12, weight: .semibold))
-                    .foregroundColor(Theme.brandBlack)
+                    .foregroundColor(Theme.onAccent)
                     .padding(.horizontal, 10)
                     .padding(.vertical, 6)
                     .background(Theme.accent)

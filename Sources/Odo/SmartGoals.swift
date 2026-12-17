@@ -241,7 +241,7 @@ struct SmartGoalPicker: View {
                     if selected {
                         Text("Current")
                             .font(.odo(size: 9, weight: .semibold))
-                            .foregroundColor(Theme.brandBlack)
+                            .foregroundColor(Theme.onAccent)
                             .padding(.horizontal, 5)
                             .padding(.vertical, 1)
                             .background(Theme.accent)

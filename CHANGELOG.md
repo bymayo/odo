@@ -10,6 +10,7 @@ Format: `## <version>` followed by bullets. `**Bold**` and `` `code` `` work.
 
 - On the All tab, each day in This week shows the icon of that day's longest activity
 - The pace, projected and last-year figures under each goal now show their unit, such as 166,368ft
+- A Monochrome colour scheme in Settings › General, for black and white instead of lime
 
 ## 1.0.3
 

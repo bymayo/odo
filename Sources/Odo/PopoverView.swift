@@ -75,6 +75,7 @@ struct PopoverView: View {
                     .measureHeight("footer")
             }
         }
+        .id(settings.monochrome) // redraw in the new colour scheme
         .frame(width: 360, height: height, alignment: .top)
         .background(Theme.background)
         .onPreferenceChange(HeightKey.self) { heights.merge($0) { $1 } }
@@ -242,7 +243,7 @@ struct OdoMarkView: View {
     var lineWidth: CGFloat = 2.4
     /// Defaults suit the black tile; on the page background pass theme colours
     var track: Color = Color.white.opacity(0.2)
-    var lap: Color = Theme.brandLime
+    var lap: Color = Theme.markLap
     /// Sends the lap round the track, one circuit every `period` seconds
     var animated = false
     var period: Double = 2.4
