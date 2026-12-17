@@ -237,6 +237,25 @@ class StravaViewModel: ObservableObject {
         return (start, days)
     }
 
+    /// The sport of each day's longest activity (by moving time) this week,
+    /// first weekday first; nil on days with nothing
+    func currentWeekTopSports(sport: SportCategory) -> [SportCategory?] {
+        let cal = Calendar.current
+        let start = cal.dateInterval(of: .weekOfYear, for: Date())?.start ?? cal.startOfDay(for: Date())
+        var best = [(time: Int, sport: SportCategory)?](repeating: nil, count: 7)
+        for year in [currentYear - 1, currentYear] {
+            for a in activities[year] ?? [] where includes(a, in: sport) {
+                guard let date = parseDate(a.startDate), date >= start,
+                      let index = cal.dateComponents([.day], from: start, to: cal.startOfDay(for: date)).day,
+                      (0..<7).contains(index) else { continue }
+                if a.movingTime > (best[index]?.time ?? -1) {
+                    best[index] = (a.movingTime, SportCategory.from(sportType: a.sportType))
+                }
+            }
+        }
+        return best.map { $0?.sport }
+    }
+
     /// Weekly streaks: consecutive weeks hitting `weeklyTarget`.
     /// The current week only counts once it's hit, so an in-progress week never breaks a streak.
     func streaks(sport: SportCategory, metric: String, weeklyTarget: Double) -> (current: Int, best: Int) {

@@ -23,6 +23,8 @@ struct WeekProgressView: View {
     var streak: Int = 0
     var bestStreak: Int = 0
     var breakdown: [SportWeek] = []
+    /// SF Symbol for each day's longest activity, drawn in its dot (All tab)
+    var dayIcons: [String?] = []
 
     private var hasTarget: Bool { weeklyTarget > 0 }
 
@@ -138,14 +140,22 @@ struct WeekProgressView: View {
     private func dot(for i: Int) -> some View {
         let active = days[i] > 0
         let future = i > todayIndex
+        let icon = active && i < dayIcons.count ? dayIcons[i] : nil
+        // Room for an icon when the card carries them, so every dot matches
+        let size: CGFloat = dayIcons.isEmpty ? 14 : 22
         ZStack {
             Circle()
                 .fill(active ? Theme.accent : (future ? Color.clear : Theme.ink.opacity(0.08)))
             Circle()
                 .stroke(i == todayIndex ? Theme.ink.opacity(0.6) : (future ? Theme.hairline : Color.clear),
                         lineWidth: i == todayIndex ? 1.5 : 1)
+            if let icon {
+                Image(systemName: icon)
+                    .font(.odo(size: 10, weight: .semibold))
+                    .foregroundColor(Theme.brandBlack)
+            }
         }
-        .frame(width: 14, height: 14)
+        .frame(width: size, height: size)
     }
 
     /// A sport's week: icon, name, total against its own weekly pace

@@ -190,7 +190,8 @@ struct StatsContentView: View {
             useTimeFormat: metric == "time",
             streak: streaks.current,
             bestStreak: streaks.best,
-            breakdown: breakdown
+            breakdown: breakdown,
+            dayIcons: viewModel.currentWeekTopSports(sport: .all).map { $0?.icon }
         )
     }
 

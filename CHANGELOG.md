@@ -6,6 +6,10 @@ Sparkle shows in the app — so write it for the person receiving the update.
 
 Format: `## <version>` followed by bullets. `**Bold**` and `` `code` `` work.
 
+## 1.0.4
+
+- On the All tab, each day in This week shows the icon of that day's longest activity
+
 ## 1.0.3
 
 - The ODO name in the popover and Settings now matches the logo on odo.bymayo.co.uk
